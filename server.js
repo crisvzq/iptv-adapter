@@ -441,6 +441,13 @@ app.get('/health', (_, res) => {
   });
 });
 
+// Keep-alive para Render free tier
+if (process.env.NODE_ENV === 'production') {
+  const SELF = `https://${process.env.RENDER_EXTERNAL_HOSTNAME}/health`;
+  setInterval(() => {
+    http.get(SELF).catch(() => {});
+  }, 10 * 60 * 1000); // ping cada 10 minutos
+}
 // ════════════════════════════════════════════════════════════
 //  START
 // ════════════════════════════════════════════════════════════
